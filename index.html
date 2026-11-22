@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fbfaf7">
+<title>Dioramare · Key Pass</title>
+<link rel="icon" href="copertina.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+:root{
+  --paper:#fbfaf7; --paper-2:#f2f1ed; --ink:#1c1c1a; --ink-soft:#64635e; --rule:#dcdad4; --err:#8a2b1f;
+  --shadow:0 1px 2px rgba(0,0,0,.06),0 10px 30px rgba(0,0,0,.10);
+  --f-body:"EB Garamond",Garamond,"Hoefler Text","Iowan Old Style",Georgia,"Times New Roman",serif;
+  --f-ui:"Archivo",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --paper:#171716; --paper-2:#1f1f1d; --ink:#e8e7e2; --ink-soft:#a3a29c; --rule:#383733; --err:#e0897d; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.5); color-scheme:dark }
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+[hidden]{display:none!important}
+main{max-width:1080px;margin:0 auto;min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:64px;align-items:center;
+  padding-block:max(40px,env(safe-area-inset-top,0px)) max(48px,env(safe-area-inset-bottom,0px))}
+.cop{display:flex;justify-content:center}
+.cop img{width:min(100%,360px);height:auto;display:block;box-shadow:var(--shadow);background:var(--paper-2)}
+.col{display:flex;flex-direction:column;gap:28px;min-width:0}
+.ed{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+h1{margin:6px 0 0;font-family:var(--f-body);font-weight:400;font-size:clamp(48px,7vw,84px);line-height:1;letter-spacing:.01em;text-wrap:balance}
+.sub{margin:6px 0 0;font-family:var(--f-body);font-style:italic;font-size:clamp(22px,2.6vw,28px)}
+.aut{margin:14px 0 0;font-family:var(--f-body);font-size:20px}
+.lead{margin:0;max-width:34em;font-family:var(--f-body);font-size:19px;line-height:1.5;color:var(--ink)}
+form{display:flex;flex-direction:column;gap:8px;max-width:420px}
+label{font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.riga{display:flex;gap:8px}
+input{flex:1;min-width:0;height:46px;padding:0 14px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:6px;font-family:var(--f-ui);font-size:16px;letter-spacing:.04em}
+input:focus{outline:2px solid var(--ink);outline-offset:1px;border-color:var(--ink)}
+button{height:46px;padding:0 20px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-family:var(--f-ui);font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
+button:hover{opacity:.9}
+button:disabled{opacity:.55;cursor:default}
+button.v{background:none;color:var(--ink-soft);border-color:var(--rule);padding:0 12px;font-size:12.5px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.msg{min-height:1.5em;margin:0;font-size:13.5px;color:var(--ink-soft)}
+.msg.e{color:var(--err)}
+.nota{margin:0;font-size:13px;color:var(--ink-soft)}
+.nota a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+@keyframes sc{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.sc{animation:sc .32s}
+@media (prefers-reduced-motion: reduce){.sc{animation:none}}
+@media (max-width:860px){
+  main{grid-template-columns:1fr;gap:28px;align-items:start;min-height:0}
+  .cop img{width:min(46vw,200px)}
+  .riga{flex-wrap:nowrap}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="cop"><img src="copertina.webp" alt="Copertina di Dioramare – Un mondo di scarto" width="1100" height="1559"></div>
+  <div class="col">
+    <header>
+      <p class="ed">Mondi Mappati Editore · 2025</p>
+      <h1>Dioramare</h1>
+      <p class="sub">Un mondo di scarto</p>
+      <p class="aut">M. Ritter</p>
+    </header>
+    <p class="lead">L’edizione interattiva è per chi possiede il libro. Inserisci il Key Pass per entrare.</p>
+    <form id="f" autocomplete="off" novalidate>
+      <label for="k">Key Pass</label>
+      <div class="riga">
+        <input id="k" name="keypass" type="password" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" enterkeyhint="go" aria-describedby="m">
+        <button type="button" class="v" id="v" aria-pressed="false">Mostra</button>
+        <button type="submit" id="go">Entra</button>
+      </div>
+      <p class="msg" id="m" role="status" aria-live="polite"></p>
+    </form>
+    <p class="nota">Il libro è su <a href="https://www.amazon.it/Dioramare-mondo-scarto-M-Ritter-ebook/dp/B0F968PHKY" target="_blank" rel="noopener">Amazon</a>, in volume e in e-book.</p>
+  </div>
+</main>
+<script>
+(() => {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+  const f = $("#f"), k = $("#k"), go = $("#go"), m = $("#m"), v = $("#v");
+  const say = (t, e) => { m.textContent = t || ""; m.classList.toggle("e", !!e); };
+  const SW = "app/sw.js", AP = "app/";
+
+  const db = () => new Promise((res, rej) => { const r = indexedDB.open("dioramare-kp", 1); r.onupgradeneeded = () => r.result.createObjectStore("s"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  const idb = async (mode, fn) => { const d = await db(); return new Promise((res, rej) => { const t = d.transaction("s", mode), s = t.objectStore("s"); const q = fn(s); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }); };
+  const saved = () => idb("readonly", (s) => s.get("st")).catch(() => null);
+  const store = (st) => idb("readwrite", (s) => s.put(st, "st"));
+  const clear = () => idb("readwrite", (s) => s.clear()).catch(() => {});
+
+  const norm = (s) => s.normalize("NFC").trim().toLowerCase();
+  const u8 = (b) => new Uint8Array(b);
+  async function derive(pass, salt, iter) {
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(norm(pass)), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  }
+  async function install() {
+    if (!("serviceWorker" in navigator) || !window.crypto || !crypto.subtle) throw new Error("nosw");
+    const reg = await navigator.serviceWorker.register(SW, { scope: AP });
+    const w = reg.installing || reg.waiting || reg.active;
+    if (w && w.state !== "activated") await new Promise((res, rej) => {
+      const t = setTimeout(() => rej(new Error("nosw")), 20000);
+      w.addEventListener("statechange", () => { if (w.state === "activated") { clearTimeout(t); res(); } else if (w.state === "redundant") { clearTimeout(t); rej(new Error("nosw")); } });
+    });
+  }
+  const enter = () => { location.replace(AP); };
+
+  async function boot() {
+    const aperto = !/[?&]k=/.test(location.search);
+    if (!aperto) { await clear(); try { history.replaceState(null, "", location.pathname); } catch (_) {} say("Per entrare serve di nuovo il Key Pass."); return; }
+    const st = await saved();
+    if (st && st.key) { say("Apro il libro…"); try { await install(); enter(); return; } catch (_) { say(""); } }
+  }
+
+  f.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const pass = k.value; if (!norm(pass)) { k.focus(); return; }
+    go.disabled = true; say("Verifico il Key Pass…");
+    try {
+      if (!("serviceWorker" in navigator) || !window.crypto || !crypto.subtle) throw new Error("nosw");
+      const r = await fetch("d/m.bin", { cache: "no-store" });
+      if (!r.ok) throw new Error("rete");
+      const b = u8(await r.arrayBuffer());
+      const dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
+      if (b.length < 60 || String.fromCharCode(b[0], b[1], b[2], b[3]) !== "DKP1") throw new Error("rete");
+      const key = await derive(pass, b.subarray(8, 24), dv.getUint32(4));
+      let man;
+      try {
+        const p = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b.subarray(24, 36), additionalData: new TextEncoder().encode("m") }, key, b.subarray(36));
+        man = JSON.parse(new TextDecoder().decode(p));
+      } catch (_) {
+        say("Key Pass non valido.", true); f.classList.remove("sc"); void f.offsetWidth; f.classList.add("sc"); k.select(); go.disabled = false; return;
+      }
+      say("Apro il libro…");
+      await store({ key, man });
+      await install();
+      enter();
+    } catch (e) {
+      go.disabled = false;
+      if (e && e.message === "nosw") say("Questo browser non può aprire l’edizione. Serve una finestra normale (non privata) di Safari, Chrome, Edge o Firefox aggiornati.", true);
+      else if (e && e.message === "rete") say("Non riesco a raggiungere il libro. Controlla la connessione e riprova.", true);
+      else say("Qualcosa non ha funzionato. Riprova tra un momento.", true);
+    }
+  });
+  v.addEventListener("click", () => { const s = k.type === "password"; k.type = s ? "text" : "password"; v.textContent = s ? "Nascondi" : "Mostra"; v.setAttribute("aria-pressed", String(s)); k.focus(); });
+  boot();
+})();
+</script>
+</body>
+</html>
