@@ -1,5 +1,5 @@
 /* Dioramare · lettore dell’edizione */
-const BUILD = "664578e5af";
+const BUILD = "664578e5af-2";
 const BLOBS = "dioramare-blob";
 const SCOPE = self.registration.scope;
 const BASE = new URL("../d/", SCOPE).href;
@@ -11,7 +11,15 @@ async function idbGet(k) { const d = await db(); return new Promise((res, rej) =
 async function idbPut(k, v) { const d = await db(); return new Promise((res, rej) => { const t = d.transaction("s", "readwrite"); t.objectStore("s").put(v, k); t.oncomplete = () => res(); t.onerror = () => rej(t.error); }); }
 async function idbClear() { const d = await db(); return new Promise((res, rej) => { const t = d.transaction("s", "readwrite"); t.objectStore("s").clear(); t.oncomplete = () => res(); t.onerror = () => rej(t.error); }); }
 
-async function state() { if (mem) return mem; try { mem = (await idbGet("st")) || null; } catch (_) { mem = null; } return mem; }
+/* nel database c'è solo la chiave in byte (raw) e l'indice; la CryptoKey si ricrea qui, in memoria (Safari non rilegge una CryptoKey salvata) */
+async function state() {
+  if (mem) return mem;
+  let st = null;
+  try { st = (await idbGet("st")) || null; } catch (_) { st = null; }
+  if (!st || !st.raw || !st.man) { mem = null; return null; }
+  try { mem = { raw: st.raw, man: st.man, key: await crypto.subtle.importKey("raw", st.raw, "AES-GCM", false, ["decrypt"]) }; } catch (_) { mem = null; }
+  return mem;
+}
 async function wipe() { mem = null; try { await idbClear(); } catch (_) {} try { await caches.delete(BLOBS); } catch (_) {} }
 
 const enc = new TextEncoder();
@@ -41,7 +49,7 @@ async function refresh() {
   try {
     const man = JSON.parse(new TextDecoder().decode(await open(st.key, b.subarray(24), "m")));
     if (st.man && st.man.b === man.b) return true;
-    mem = { key: st.key, man }; await idbPut("st", mem);
+    mem = { raw: st.raw, man, key: st.key }; await idbPut("st", { raw: st.raw, man });
     const c = await caches.open(BLOBS), keep = new Set(Object.values(man.f).map((x) => BASE + x.i + ".bin"));
     for (const q of await c.keys()) if (!keep.has(q.url)) await c.delete(q);
     return true;

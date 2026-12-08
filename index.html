@@ -98,9 +98,12 @@ button.v{background:none;color:var(--ink-soft);border-color:var(--rule);padding:
 
   const norm = (s) => s.normalize("NFC").trim().toLowerCase();
   const u8 = (b) => new Uint8Array(b);
+  /* la chiave si conserva come byte, non come CryptoKey: Safari (iPhone) non sa rileggere una CryptoKey salvata dentro il lettore */
   async function derive(pass, salt, iter) {
-    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(norm(pass)), "PBKDF2", false, ["deriveKey"]);
-    return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(norm(pass)), "PBKDF2", false, ["deriveBits"]);
+    const raw = u8(await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations: iter, hash: "SHA-256" }, base, 256));
+    const key = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+    return { raw, key };
   }
   async function install() {
     if (!("serviceWorker" in navigator) || !window.crypto || !crypto.subtle) throw new Error("nosw");
@@ -117,7 +120,7 @@ button.v{background:none;color:var(--ink-soft);border-color:var(--rule);padding:
     const aperto = !/[?&]k=/.test(location.search);
     if (!aperto) { await clear(); try { history.replaceState(null, "", location.pathname); } catch (_) {} say("Per entrare serve di nuovo il Key Pass."); return; }
     const st = await saved();
-    if (st && st.key) { say("Apro il libro…"); try { await install(); enter(); return; } catch (_) { say(""); } }
+    if (st && st.raw) { say("Apro il libro…"); try { await install(); enter(); return; } catch (_) { say(""); } }
   }
 
   f.addEventListener("submit", async (ev) => {
@@ -131,7 +134,7 @@ button.v{background:none;color:var(--ink-soft);border-color:var(--rule);padding:
       const b = u8(await r.arrayBuffer());
       const dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
       if (b.length < 60 || String.fromCharCode(b[0], b[1], b[2], b[3]) !== "DKP1") throw new Error("rete");
-      const key = await derive(pass, b.subarray(8, 24), dv.getUint32(4));
+      const { raw, key } = await derive(pass, b.subarray(8, 24), dv.getUint32(4));
       let man;
       try {
         const p = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b.subarray(24, 36), additionalData: new TextEncoder().encode("m") }, key, b.subarray(36));
@@ -140,7 +143,8 @@ button.v{background:none;color:var(--ink-soft);border-color:var(--rule);padding:
         say("Key Pass non valido.", true); f.classList.remove("sc"); void f.offsetWidth; f.classList.add("sc"); k.select(); go.disabled = false; return;
       }
       say("Apro il libro…");
-      await store({ key, man });
+      await clear();
+      await store({ raw, man });
       await install();
       enter();
     } catch (e) {
