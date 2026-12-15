@@ -1,5 +1,5 @@
 /* Dioramare · lettore dell’edizione */
-const BUILD = "735dafd548";
+const BUILD = "0c42a4d999";
 const BLOBS = "dioramare-blob";
 const SCOPE = self.registration.scope;
 const BASE = new URL("../d/", SCOPE).href;
